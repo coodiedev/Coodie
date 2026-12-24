@@ -1,0 +1,41 @@
+{
+    "delaySeconds": "10",
+    "listings": [
+        {
+            "count": 1,
+            "deliveryTime": "Minute20",
+            "description": "🔥 MW4 ACCOUNT 👑 PRESTIGE MASTER LVL 56 | 800+ CAMOS 💎 33x DIVERGENCE | ALL WEAPONS MAXED | 16 BLUEPRINTS | 20 OPERATORS | FULL ACCESS\r\n\r\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n👑 PRESTIGE MASTER – ELITE ACCOUNT PROGRESSION\r\n\r\nGet your hands on a highly progressed MW4 account packed with an impressive camo collection, maxed-out weapons, exclusive blueprints, operators, and premium cosmetics!\r\n\r\n- Prestige Master Level 56\r\n- 10x Classical Prestiges\r\n- All Weapons Fully Maxed\r\n- ISO Nightshade – Level 154\r\n- Knife – Level 145\r\n\r\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n💎 800+ CAMOS – MASSIVE CAMO COLLECTION\r\n\r\nA huge collection featuring multiple high-tier weapon camo sets!\r\n\r\n🏆 33x DIVERGENCE COLLECTION\r\n- 33x Divergence\r\n- 33x Gold\r\n- 33x Platinum\r\n- 33x Harmonic Break\r\n\r\n🔥 ADDITIONAL CAMO PROGRESS\r\n- Mercurial Drift (MP) – 63/250\r\n- Parallax (Warzone) – 113/300\r\n\r\n✨ SPECIAL CAMOS\r\n- Classified Camo\r\n- Slay Drop\r\n- Forest Duck\r\n- Gold Excellence\r\n- Gold Mosaic\r\n- Renaissance\r\n- Violet Striker\r\n- Neutral Ground\r\n- Locked Down\r\n\r\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n🔫 16 BLUEPRINTS – EXCLUSIVE COLLECTION\r\n\r\nIncludes a variety of weapon blueprints:\r\n\r\n- Perfect End – HAN 86 (Rally 1 Million Nuke)\r\n- 141 M4\r\n- Squad Work – Hyeon Burst\r\n- Ghosts Legend & Ghosts Legend Prime – Axion\r\n- Marked Ops – Cronen Squall\r\n- DRC Prototype – VEL 46\r\n- Status Invisible, Trench Fiend & Calm Resolve – PPSh-41\r\n- Termina & Torn Up – FiNN LMG\r\n- The Vet & The Vet Prime – Mosin-Nagant\r\n- Boksu & Boksu Prime – Sang 9mm\r\n\r\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n🎭 OPERATORS & PREMIUM COSMETICS\r\n\r\n- 20 Operators\r\n- 101 Calling Cards\r\n- 17 Wallpapers\r\n- 20 Loading Screens\r\n- 14 Sprays\r\n- 13 Emotes\r\n- 2 Vehicle Camos – Crackle & Rattled\r\n",
+            "gameId": "35",
+            "images": [
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200646.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200704.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200739.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200755.png"
+            ],
+            "mainImage": "{\"largeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_3282286Large.png\",\"originalSizeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_7382964Original.png\",\"smallImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_5319158Small.png\"}",
+            "offerTypeIndex": 0,
+            "platforms": 15,
+            "price": "260",
+            "siteId": "eldorado",
+            "title": "🔥 MW4 Account 👑 Prestige Master Level 56 | 💎 800+ Camos | ⚡ 33x Divergence | 🔫 All Weapons Maxed | 🎯 16 Blueprints | 🎭 20 Operators | 🔓 Full Access"
+        }
+    ],
+    "platforms": {
+        "Battle.net": {
+            "id": "",
+            "on": true
+        },
+        "PlayStation": {
+            "id": "",
+            "on": true
+        },
+        "Steam": {
+            "id": "3-9",
+            "on": true
+        },
+        "Xbox": {
+            "id": "2-9",
+            "on": true
+        }
+    }
+}

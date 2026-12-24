@@ -1,0 +1,14 @@
+{
+    "mainOfferImage": {
+        "largeImage": "https://files.eldorado.gg/offers/cod-mw4-large.jpg",
+        "originalSizeImage": "https://files.eldorado.gg/offers/cod-mw4-orig.jpg",
+        "smallImage": "https://files.eldorado.gg/offers/cod-mw4-small.jpg"
+    },
+    "offerImages": [
+        {
+            "largeImage": "https://files.eldorado.gg/offers/cod-mw4-large.jpg",
+            "originalSizeImage": "https://files.eldorado.gg/offers/cod-mw4-orig.jpg",
+            "smallImage": "https://files.eldorado.gg/offers/cod-mw4-small.jpg"
+        }
+    ]
+}

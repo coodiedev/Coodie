@@ -1,0 +1,42 @@
+{
+    "eldorado": {
+        "clientId": "de45c368-47bd-417f-a644-ffebbcf96a90",
+        "clientSecret": "KfVZMB3esfGNOT_zcS3ky9R5X8bOnDFDmufQZZ88yKc"
+    },
+    "funpay": {
+        "clientId": "",
+        "clientSecret": "unused"
+    },
+    "g2g": {
+        "clientId": "",
+        "clientSecret": ""
+    },
+    "gameboost": {
+        "clientId": "",
+        "clientSecret": ""
+    },
+    "gameflip": {
+        "clientId": "",
+        "clientSecret": ""
+    },
+    "igvault": {
+        "clientId": "",
+        "clientSecret": ""
+    },
+    "playerauctions": {
+        "clientId": "",
+        "clientSecret": ""
+    },
+    "skycoach": {
+        "clientId": "",
+        "clientSecret": ""
+    },
+    "u7buy": {
+        "clientId": "",
+        "clientSecret": ""
+    },
+    "zeusx": {
+        "clientId": "",
+        "clientSecret": ""
+    }
+}

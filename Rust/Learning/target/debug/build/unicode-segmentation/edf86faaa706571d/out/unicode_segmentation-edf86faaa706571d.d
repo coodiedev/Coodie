@@ -1,0 +1,9 @@
+C:\Users\Public\Coodie\Projects\Rust\Learning\target\debug\build\unicode-segmentation/edf86faaa706571d\out\unicode_segmentation-edf86faaa706571d.d: C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\grapheme.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\sentence.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\word.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\tables.rs
+
+C:\Users\Public\Coodie\Projects\Rust\Learning\target\debug\build\unicode-segmentation/edf86faaa706571d\out\libunicode_segmentation-edf86faaa706571d.rmeta: C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\lib.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\grapheme.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\sentence.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\word.rs C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\tables.rs
+
+C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\lib.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\grapheme.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\sentence.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\word.rs:
+C:\Users\User\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-segmentation-1.14.0\src\tables.rs:

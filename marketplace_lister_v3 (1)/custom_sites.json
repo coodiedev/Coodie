@@ -1,0 +1,35 @@
+[
+    {
+        "authPath": "/v1/auth/token",
+        "deliveryField": "deliveryTime",
+        "descField": "description",
+        "gameField": "gameId",
+        "host": "example.com",
+        "id": "site2",
+        "idField": "clientId",
+        "listPath": "/v1/listings",
+        "name": "Site 2 (Custom)",
+        "priceField": "price",
+        "qtyField": "quantity",
+        "secretField": "clientSecret",
+        "titleField": "title",
+        "tokenResponseField": "accessToken"
+    },
+    {
+        "authPath": "",
+        "deliveryField": "delivery_time",
+        "descField": "description",
+        "gameField": "game_id",
+        "host": "skycoach.gg",
+        "id": "Skycoach",
+        "idField": "",
+        "imagesField": "images",
+        "listPath": "https://skycoach.gg/api/shop/marketplace",
+        "name": "Skycoach",
+        "priceField": "price",
+        "qtyField": "quantity",
+        "secretField": "api_secret",
+        "titleField": "title",
+        "tokenResponseField": "access_token"
+    }
+]

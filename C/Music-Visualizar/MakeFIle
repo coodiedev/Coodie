@@ -1,0 +1,24 @@
+RAYLIB_ROOT := C:/raylib/w64devkit
+CC          := $(RAYLIB_ROOT)/bin/gcc.exe
+CFLAGS      := -std=c17 -Wall -Wextra -I$(RAYLIB_ROOT)/include -Isrc
+LDFLAGS     := -L$(RAYLIB_ROOT)/lib
+LDLIBS      := -lraylib -lopengl32 -lgdi32 -lwinmm
+
+SRC := src/main.c src/ma_impl.c
+HEADERS  := src/miniaudio.h
+OUT_DIR  := build
+TARGET   := $(OUT_DIR)/app.exe
+
+.PHONY: all run clean
+
+all: $(TARGET)
+
+run: $(TARGET)
+	$(subst /,\,$(TARGET)) src/Music.mp3
+
+$(TARGET): $(SRC) $(HEADERS)
+	if not exist $(OUT_DIR) mkdir $(OUT_DIR)
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS) $(LDLIBS)
+
+clean:
+	if exist $(OUT_DIR) rmdir /s /q $(OUT_DIR)

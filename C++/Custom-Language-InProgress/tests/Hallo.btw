@@ -1,3 +1,7 @@
+<<<<<<< Updated upstream
 btw let x = 10;
 btw x = 10 + 10;
+=======
+btw let x = "Hello World";
+>>>>>>> Stashed changes
 btwprint(x);

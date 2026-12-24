@@ -18,6 +18,7 @@ enum class TokenType {
     RBRACE,
     NEXT_LINE,
     PRINT,
+    STRING,
     END_OF_FILE,
     UNKNOWN
 };

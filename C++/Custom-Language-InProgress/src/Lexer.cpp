@@ -35,9 +35,22 @@ std::vector<Token> tokenizer(const std::string& source)
             auto it = keywords.find(word);
             if (it != keywords.end()) {
                 tokens.push_back({it->second, word});
-            } else {
+            }
+            else {
                 tokens.push_back({TokenType::IDENTIFIER, word});
             }
+            continue;
+        }
+        if (current == '"') {
+            pos++;
+            std::string strVal;
+            while (pos < source.length() && source[pos] != '"') {
+                strVal += source[pos++];
+            }
+            if (pos < source.length() && source[pos] == '"') {
+                pos++;
+            }
+            tokens.push_back({TokenType::STRING, strVal});
             continue;
         }
         switch (current) {
@@ -77,6 +90,7 @@ std::string tokenTypeToString(TokenType type) {
         case TokenType::END_OF_FILE: return "EOF";
         case TokenType::NEXT_LINE: return "NEXT_LINE";
         case TokenType::PRINT: return "PRINT";
+        case TokenType::STRING: return "STRING";
         default: return "UNKNOWN";
     }
 }

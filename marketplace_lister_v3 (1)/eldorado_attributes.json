@@ -1,0 +1,79 @@
+{
+    "35/Account": {
+        "offerAttributes": [
+            {
+                "id": "cod-level",
+                "type": "Select",
+                "values": [
+                    "level-2055"
+                ]
+            },
+            {
+                "id": "call-of-duty-level",
+                "type": "Numeric",
+                "value": 55
+            },
+            {
+                "id": "cod-prestige",
+                "type": "Select",
+                "values": [
+                    "prestige-10plus"
+                ]
+            },
+            {
+                "id": "call-of-duty-prestige",
+                "type": "Numeric",
+                "value": 10
+            },
+            {
+                "id": "cod-skins",
+                "type": "Select",
+                "values": [
+                    "skins-19"
+                ]
+            },
+            {
+                "id": "call-of-duty-skins-count",
+                "type": "Numeric",
+                "value": 3
+            },
+            {
+                "id": "cod-blueprints",
+                "type": "Select",
+                "values": [
+                    "blueprints-0"
+                ]
+            },
+            {
+                "id": "call-of-duty-blueprints-count",
+                "type": "Numeric",
+                "value": 0
+            },
+            {
+                "id": "cod-camos",
+                "type": "Select",
+                "values": [
+                    "camos-33plus"
+                ]
+            },
+            {
+                "id": "call-of-duty-camos-count",
+                "type": "Numeric",
+                "value": 800
+            },
+            {
+                "id": "cod-bundles",
+                "type": "Select",
+                "values": [
+                    "bundles-0"
+                ]
+            },
+            {
+                "id": "call-of-duty-bundles-count",
+                "type": "Numeric",
+                "value": 0
+            }
+        ],
+        "tradeEnvironmentId": "2-9"
+    }
+}

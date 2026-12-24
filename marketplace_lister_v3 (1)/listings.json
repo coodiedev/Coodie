@@ -1,0 +1,37 @@
+{
+    "delaySeconds": 10,
+    "listings": [
+        {
+            "deliveryTime": "20 mins",
+            "description": "   👑 Multiplayer Prestige Master 56+\r\n✅ DMZ Level 70 Max\r\n🔥 Mastery Helio Camo Unlocked\r\n🔥Divergence camo \r\n🚀 Hand-Grinded Progress\r\n🔫 All weapon Maxed\r\n💰 In-Game Cash Included\r\n🔐 Full Activision Account Access\r\n🌐 Linkable to Steam • Battle.net • PSN • Xbox\r\n\r\n🔴 MW4 Game License Is NOT INCLUDED\r\n⚠️ Please ensure your hardware and TPM are not banned",
+            "enabled": true,
+            "gameId": "35",
+            "images": [
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 145330.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 145320.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 145312.png"
+            ],
+            "offerTypeIndex": 0,
+            "presetIndex": 1,
+            "price": "240",
+            "quantity": "10",
+            "siteId": "eldorado",
+            "tabIndex": 1,
+            "title": "⭐DMZ Mastery Camo Helio⭐ | Prestige Master Level 56⭐ |"
+        },
+        {
+            "deliveryTime": "15 mins",
+            "description": "Test listing for API verification. Instant delivery upon purchase. Full email access included.",
+            "enabled": true,
+            "gameId": "7",
+            "images": [],
+            "offerTypeIndex": 0,
+            "presetIndex": 1,
+            "price": "1.00",
+            "quantity": "1",
+            "siteId": "Skycoach",
+            "tabIndex": 2,
+            "title": "[TEST] NA Valorant Account | Silver 2 | 15 Agents Unlocked | Full Access"
+        }
+    ]
+}

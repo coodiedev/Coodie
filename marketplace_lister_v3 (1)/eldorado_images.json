@@ -1,0 +1,19 @@
+{
+  "mainOfferImage": {
+    "smallImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_5319158Small.png",
+    "largeImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_3282286Large.png",
+    "originalSizeImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_7382964Original.png"
+  },
+  "offerImages": [
+    {
+      "smallImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_2616334Small.png",
+      "largeImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_651166Large.png",
+      "originalSizeImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_8546027Original.png"
+    },
+    {
+      "smallImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_9266297Small.png",
+      "largeImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_1146181Large.png",
+      "originalSizeImage": "f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224111941_4964969Original.png"
+    }
+  ]
+}

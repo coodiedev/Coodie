@@ -1,0 +1,18 @@
+    Checking Learning v0.1.0 (C:\Users\Public\Coodie\Projects\Rust\Learning)
+warning: unused dependency `rustyline`
+ --> Cargo.toml:7:1
+  |
+7 | rustyline = "15"
+  | ^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `rustyline`
+warning: unused dependency `text_io`
+ --> Cargo.toml:8:1
+  |
+8 | text_io = "0.1"
+  | ^^^^^^^^^^^^^^^
+  |
+help: consider removing the dependency on `text_io`
+warning: `Learning` (manifest) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s

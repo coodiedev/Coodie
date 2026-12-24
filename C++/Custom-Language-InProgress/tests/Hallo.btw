@@ -1,4 +1,3 @@
-btw let x = 10 + 5;
-btwif (x) {
-    btwprint(x);
-}
+btw let x = 10;
+btw x = 10 + 10;
+btwprint(x);

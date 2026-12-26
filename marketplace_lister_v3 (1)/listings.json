@@ -1,37 +1,92 @@
 {
-    "delaySeconds": 10,
+    "delaySeconds": "10",
     "listings": [
         {
-            "deliveryTime": "20 mins",
-            "description": "   👑 Multiplayer Prestige Master 56+\r\n✅ DMZ Level 70 Max\r\n🔥 Mastery Helio Camo Unlocked\r\n🔥Divergence camo \r\n🚀 Hand-Grinded Progress\r\n🔫 All weapon Maxed\r\n💰 In-Game Cash Included\r\n🔐 Full Activision Account Access\r\n🌐 Linkable to Steam • Battle.net • PSN • Xbox\r\n\r\n🔴 MW4 Game License Is NOT INCLUDED\r\n⚠️ Please ensure your hardware and TPM are not banned",
-            "enabled": true,
+            "count": 1,
+            "deliveryTime": "Minute20",
+            "description": "Full email access\nOriginal email\n    👑 Multiplayer Prestige Master 56+\n✅ DMZ Level 70 Max\n🔥 Mastery Helio Camo Unlocked\n🔥Divergence camo \n🚀 Hand-Grinded Progress\n🔫 All weapon Maxed\n💰 In-Game Cash Included\n🔐 Full Activision Account Access\n🌐 Linkable to Steam • Battle.net • PSN • Xbox\n\n🔴 MW4 Game License Is NOT INCLUDED\n⚠️ Please ensure your hardware and TPM are not banned ",
             "gameId": "35",
+            "gbData": "",
+            "gbGame": "",
+            "gbLinks": "",
+            "gbPrice": "",
+            "gbRules": "",
             "images": [
-                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 145330.png",
-                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 145320.png",
-                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 145312.png"
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200755.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200739.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200704.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-24 200646.png"
             ],
+            "mainImage": "[{\"largeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120137_2879688Large.png\",\"originalSizeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120137_7179723Original.png\",\"smallImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120137_9769445Small.png\"},{\"largeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120139_2295320Large.png\",\"originalSizeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120139_2247083Original.png\",\"smallImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120139_7069645Small.png\"},{\"largeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120140_8899653Large.png\",\"originalSizeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120140_5914417Original.png\",\"smallImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120140_3235399Small.png\"},{\"largeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120142_7488185Large.png\",\"originalSizeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120142_6660663Original.png\",\"smallImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261225120142_2998742Small.png\"}]",
             "offerTypeIndex": 0,
-            "presetIndex": 1,
+            "platforms": 2,
             "price": "240",
-            "quantity": "10",
             "siteId": "eldorado",
-            "tabIndex": 1,
+            "skHours": "24",
+            "times": 1,
             "title": "⭐DMZ Mastery Camo Helio⭐ | Prestige Master Level 56⭐ |"
         },
         {
-            "deliveryTime": "15 mins",
-            "description": "Test listing for API verification. Instant delivery upon purchase. Full email access included.",
-            "enabled": true,
-            "gameId": "7",
-            "images": [],
+            "count": 1,
+            "deliveryTime": "Minute20",
+            "description": "aijdfhosudhguo",
+            "gameId": "35",
+            "gbData": "{\"current_division\":\"3\",\"current_tier\":\"Diamond\",\"has_original_email\":\"true\",\"is_ranked_ready\":\"true\",\"level\":\"100\",\"peak_division\":\"3\",\"platforms\":[\"PC\"],\"radianite_points\":\"1000\",\"server\":\"Europe\",\"valorant_points\":\"100\"}",
+            "gbGame": "valorant",
+            "gbLinks": "https://i.ibb.co/1tYP28tf/f54b90d246e1.png\nhttps://i.ibb.co/TMRXzSh3/d6d2de6b14ee.png\nhttps://i.ibb.co/KjTrDWvz/a9a01a90171d.png",
+            "gbPrice": "240",
+            "gbRules": "{\"current_division\":{\"condition\":\"integer\",\"values\":[1,2,3]},\"current_tier\":{\"condition\":\"string\",\"values\":[\"Unranked\",\"Iron\",\"Bronze\",\"Silver\",\"Gold\",\"Platinum\",\"Diamond\",\"Ascendant\",\"Immortal\",\"Radiant\"]},\"has_original_email\":{\"condition\":\"boolean\"},\"is_ranked_ready\":{\"condition\":\"boolean\"},\"level\":{\"condition\":\"required\"},\"peak_division\":{\"condition\":\"integer\",\"values\":[1,2,3]},\"peak_tier\":{\"condition\":\"string\",\"values\":[\"Unranked\",\"Iron\",\"Bronze\",\"Silver\",\"Gold\",\"Platinum\",\"Diamond\",\"Ascendant\",\"Immortal\",\"Radiant\"]},\"platforms\":{\"condition\":\"array\"},\"platforms.*\":{\"condition\":\"required\",\"values\":[\"PC\",\"PSN\",\"XBOX\"]},\"radianite_points\":{\"condition\":\"min:0\"},\"server\":{\"condition\":\"required\",\"values\":[\"North America\",\"United States\",\"Europe\",\"Europe West\",\"Europe Nordic & East\",\"Brazil\",\"Latin America North\",\"Latin America South\",\"Oceania\",\"Middle East\",\"Korea\",\"Japan\",\"China\",\"Russia\",\"Turkey\",\"Vietnam\",\"Philippines\",\"Singapore\",\"Thailand\",\"Taiwan\",\"America\",\"Asia\",\"Africa\",\"TW/HK/MO\",\"Asia Pacific\",\"Public Beta Environment\",\"Garena SEA\",\"Global\",\"Bangladesh\",\"India\",\"Indonesia\",\"Malaysia\",\"Mexico\",\"Pakistan\",\"Latin America\",\"South America\",\"South East Asia\",\"Middle East & North Africa\"]},\"valorant_points\":{\"condition\":\"min:0\"}}",
+            "images": [
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-25 134827.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-25 133248.png",
+                "C:\\Users\\User\\Pictures\\Screenshots\\Screenshot 2026-12-25 130945.png"
+            ],
+            "mainImage": "{\"largeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224185839_5613014Large.png\",\"originalSizeImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224185839_1766508Original.png\",\"smallImage\":\"f0598327-4b36-4ea7-95ea-95b4d89ce059_Offer_20261224185839_6997382Small.png\"}",
             "offerTypeIndex": 0,
-            "presetIndex": 1,
+            "platforms": 15,
             "price": "1.00",
-            "quantity": "1",
-            "siteId": "Skycoach",
-            "tabIndex": 2,
-            "title": "[TEST] NA Valorant Account | Silver 2 | 15 Agents Unlocked | Full Access"
+            "siteId": "gameboost",
+            "skHours": "24",
+            "times": 1,
+            "title": "ma ka ladla meow gop gop"
+        },
+        {
+            "count": 1,
+            "deliveryTime": "Minute20",
+            "description": "",
+            "gameId": "35",
+            "gbData": "{}",
+            "gbGame": "15",
+            "gbLinks": "",
+            "gbPrice": "",
+            "gbRules": "{\"165\":{\"label\":\"Skins Amount *\",\"values\":[]},\"204\":{\"label\":\"Agents *\",\"values\":[]},\"91\":{\"label\":\"Server *\",\"values\":[]},\"92\":{\"label\":\"Current Rank *\",\"values\":[]}}",
+            "images": [],
+            "mainImage": "",
+            "offerTypeIndex": 0,
+            "platforms": 0,
+            "price": "1.00",
+            "siteId": "skycoach",
+            "skHours": "24",
+            "times": 1,
+            "title": ""
         }
-    ]
+    ],
+    "platforms": {
+        "Battle.net": {
+            "id": "4-9",
+            "on": false
+        },
+        "PlayStation": {
+            "id": "1-9",
+            "on": false
+        },
+        "Steam": {
+            "id": "3-9",
+            "on": false
+        },
+        "Xbox": {
+            "id": "2-9",
+            "on": false
+        }
+    }
 }

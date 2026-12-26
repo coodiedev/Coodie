@@ -1,34 +1,48 @@
 # Marketplace Lister
 
-## Install
-Replace src/main.cpp, include/site_editor.hpp and MakeFIle with these (back up first).
-Keep json.hpp, attr_editor.hpp and your JSON files. Build with: mingw32-make
+Creates game account listings from one window.
 
-## Give it to another PC
-Send build/app.exe plus your eldorado_*.json files in the same folder.
-Never send your api_config.json or ai_config.json: each person uses their own keys.
+## Run it (no compiler needed)
+1. On GitHub: **Code → Download ZIP**, then extract the whole ZIP.
+2. Open the `build` folder and double-click `app.exe`.
+3. The screen opens in Microsoft Edge (required). Windows may warn that the app is unsigned.
 
-## Pictures
-Save your real key, then press Add images. The first picture picked (JPG/PNG, up to 10 MB) is uploaded and fills Main image.
-This uses an image route outside the documented Seller API, so Eldorado may refuse it (HTTP 401/403).
+The app keeps running for about 3 minutes after you close the window.
 
-## Platform IDs (do once)
-Press Auto-fill to read them from your existing offers (untested). Otherwise copy "tradeEnvironmentId" from the website's create-offer payload (F12, Network).
+## Sites
+| Site | Status |
+|---|---|
+| Eldorado | Has posted successfully (earlier version) |
+| GameBoost | Has created a draft; automatic listing not confirmed |
+| SkyCoach | Added, not confirmed |
+| PlayerAuctions | Added, not tested |
+| U7Buy | Added, not tested |
 
-## Platforms and accounts
-Each ticked platform gets its own listing. Accounts = listings per platform.
-If one account is listed on two platforms, remove the other listing when it sells.
+G2G, ZeusX and Eloboost are not included.
+
+## API keys
+Press **Configure APIs**. Blank boxes keep the saved key.
+Keys are stored as plain text in `api_config.json`. Keep this repository private.
+
+## Posting
+1. Pick a site on the left and fill in a tab.
+2. Add pictures and check the price and currency.
+3. Press **Post listings**, then check the offer on the site.
+
+- **Eldorado:** tick only ONE platform and keep **Times** at 1. Each extra platform or repeat creates another listing of the same account.
+- **Stock:** only enter accounts you really have.
+- **Logins** are not saved. Enter them each time.
+- **Pictures for GameBoost** are uploaded to ImgBB and can be seen by anyone with the link.
+- When an account sells, remove it from every other site.
+
+Two people using the same keys use the same seller account: don't both post the same accounts.
+
+## Build (developer only)
+Close the app, then run from the main folder:
+
+    mingw32-make
+
+Only `src/ui_app.cpp` is compiled; it includes `src/main.cpp`.
 
 ## AI mode
-Create ai_config.json:
-{"format":"openai","host":"api.openai.com","path":"/v1/chat/completions","apiKey":"KEY","model":"MODEL"}
-For Claude use format "anthropic", host "api.anthropic.com", path "/v1/messages".
-The AI fills the form (title, description, price, count). You press Post.
-
-## Other sites
-"Post on other sites" opens G2G, GameBoost, PlayerAuctions and Skycoach one by one, copies title,
-description and price, and shows your pictures folder. You paste, drag the pictures in and submit.
-Platforms with no Eldorado ID share one listing without a platform.
-
-## Brother's PC
-Copy app.exe into a new folder. He enters his own key and picks pictures from his own PC.
+The code is in `main.cpp`, but the current screen has no AI box yet.

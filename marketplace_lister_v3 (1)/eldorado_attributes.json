@@ -5,13 +5,13 @@
                 "id": "cod-level",
                 "type": "Select",
                 "values": [
-                    "level-2055"
+                    "level-5699"
                 ]
             },
             {
                 "id": "call-of-duty-level",
                 "type": "Numeric",
-                "value": 55
+                "value": 56
             },
             {
                 "id": "cod-prestige",

@@ -39,14 +39,6 @@ int main()
 
 
 }
-
-void readInput(std::string &result)
-{
-
-
-
-
-}
 void receiveMessages(SOCKET sock, char key, char key2)
 {
     std::cout << "new client connected\n";

@@ -1,7 +1,0 @@
-{
-    "apiKey": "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",
-    "format": "openai",
-    "host": "openrouter.ai",
-    "model": "openrouter/free",
-    "path": "/api/v1/chat/completions"
-}

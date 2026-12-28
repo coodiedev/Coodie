@@ -43,20 +43,21 @@ pre{margin:0;height:150px;overflow:auto;white-space:pre-wrap;color:#a3abc0}</sty
 <div class="row pa"><label>API key<input id="paKey" type="password" placeholder="blank = keep saved"></label><label>API secret<input id="paSecret" type="password" placeholder="blank = keep saved"></label><button id="ids">Save key / Find IDs</button></div><div class="row pa"><label style="min-width:30%">Game ID<input id="paGame"></label><label style="min-width:30%">Server ID<input id="paServer"></label><label style="min-width:30%">Faction ID<input id="paFaction"></label><label style="min-width:30%">Price (USD)<input id="paPrice"></label><label style="min-width:30%">Protection days: 0, 7, 14, 30<input id="paProtect"></label><label style="min-width:30%">Offer days: 3, 7, 14, 30<input id="paDays"></label><label style="min-width:30%">Delivery guarantee<input id="paGuarantee"></label><label style="min-width:30%">Account login name<input id="paLogin"></label><label style="min-width:30%">Picture link (optional)<input id="paShot"></label></div><label class="pa" style="flex-direction:row"><input type="checkbox" id="paAgree" style="width:auto">I accept PlayerAuctions&#39; Secure Seller Delivery Agreement, and for this account I know the parental password, registered phone, email access, owner name and security answer.</label>
 <div class="row u7"><label>Game name (e.g. call of duty)<input id="uq"></label><button id="uFind">Find game</button></div><div class="row u7" id="uBox"></div>
 <div class="row gs"><label><span id="pl"></span><input id="gbGame"></label><button id="find">Find game</button><button id="load">Load fields</button></div><div class="row gs" id="attrs"></div><div class="row gs"><label><span id="prl"></span><input id="gbPrice"></label><label class="sk">Delivery hours<input id="skHours" type="number"></label></div>
-<label class="gb">Picture links (one per line)<textarea id="gbLinks" rows="3"></textarea></label><label class="gb u7">Logins, one account per line (not saved)<textarea id="logins" rows="2"></textarea></label>
-<div class="row el"><label>Price (USD)<input id="price"></label><label>Accounts (stock)<input id="count" type="number" min="1" max="50"></label><label>Game ID<input id="gameId"></label></div>
+<label class="gb">Picture links (one per line)<textarea id="gbLinks" rows="3"></textarea></label><div class="row gb u7"><label style="min-width:45%">Login<input id="gbUser" autocomplete="off"></label><label style="min-width:45%">Password<input id="gbPass" type="password" autocomplete="new-password"></label><label style="min-width:45%">Email<input id="gbMail" autocomplete="off"></label><label style="min-width:45%">Email password<input id="gbMailPass" type="password" autocomplete="new-password"></label></div><label class="gb" style="flex-direction:row;align-items:center"><input type="checkbox" id="gbManual" style="width:auto">Manual delivery (unticked = automatic)</label><div class="row gb" id="gbWhen"><label>Delivery time<input id="gbTime" type="number" min="1"></label><label>Unit<select id="gbUnit" style="background:#0f131c;color:#fff;padding:8px;border-radius:8px"><option value="minutes">Minutes</option><option value="hours">Hours</option><option value="days">Days</option></select></label></div><label class="u7">More accounts, one per line (optional, not saved)<textarea id="logins" rows="2"></textarea></label>
+<div class="row el"><label>Price (USD)<input id="price"></label><label>Accounts (stock)<input id="count" type="number" min="1" max="50"></label><label>Game ID<input id="gameId"></label><label>Delivery time<select id="deliveryTime" style="background:#0f131c;color:#fff;padding:8px;border-radius:8px"><option value="Minute20">20 minutes</option><option value="Hour1">1 hour</option><option value="Hour2">2 hours</option><option value="Hour3">3 hours</option><option value="Hour5">5 hours</option><option value="Hour8">8 hours</option><option value="Hour12">12 hours</option><option value="Day1">1 day</option><option value="Day2">2 days</option><option value="Day3">3 days</option></select></label></div>
 <div class="row"><label class="el sk">Times<input id="times" type="number" min="1" max="20"></label></div><div class="row el" id="plats"></div><div class="row el" id="eld"></div></section>
-<section class="el sk u7" style="width:290px"><b>Pictures</b><input type="file" id="files" accept="image/png,image/jpeg" multiple><label class="el">Main image<textarea id="mainImage" rows="6"></textarea></label><span class="sk u7" id="shots"></span><button id="clear">Clear pictures</button></section></div>
+<section class="el sk u7 gb" style="width:290px"><b>Pictures</b><input type="file" id="files" accept="image/png,image/jpeg" multiple><label class="el">Main image<textarea id="mainImage" rows="6"></textarea></label><span class="sk u7" id="shots"></span><button id="clear">Clear pictures</button></section></div>
 <div class="row"><button class="on" id="post">Post listings</button><button id="stop">Stop</button><button id="save">Save</button></div>
 <section><b>Activity</b><pre id="log"></pre></section></main>
 <script>
 const key=location.hash.slice(1),$=i=>document.getElementById(i),P=['Battle.net','PlayStation','Xbox','Steam'];
 const api=(p,body)=>fetch(p,{method:'POST',headers:{'X-Key':key},body}).then(r=>r.text());
-const F=['title','description','price','count','times','gameId','mainImage','gbGame','gbPrice','skHours','gbLinks','paGame','paServer','paFaction','paPrice','paProtect','paDays','paGuarantee','paLogin','paShot'];let root,cur,site='eldorado';const logins=new Map();
+const creds=new Map(),CR=['gbUser','gbPass','gbMail','gbMailPass'],CN=['Login','Password','Email','Email password'];
+const F=['deliveryTime','gbTime','gbUnit','title','description','price','count','times','gameId','mainImage','gbGame','gbPrice','skHours','gbLinks','paGame','paServer','paFaction','paPrice','paProtect','paDays','paGuarantee','paLogin','paShot'];let root,cur,site='eldorado';const logins=new Map();
 let prof={active:{},list:{}};const acct=()=>prof.active[site]||1;
 const mine=()=>root.listings.filter(l=>(l.siteId||'eldorado')==site&&(l.acct||1)==acct());
 const fresh=()=>({siteId:site,acct:acct(),skHours:'24',gameId:'35',price:'1.00',count:1,times:1,offerTypeIndex:0,platforms:1,deliveryTime:'Minute20'});
-function read(){for(const f of F)cur[f]=$(f).value;cur.count=+cur.count||1;cur.times=+cur.times||1;logins.set(cur,$('logins').value);
+function read(){for(const f of F)cur[f]=$(f).value;cur.count=+cur.count||1;cur.times=+cur.times||1;logins.set(cur,$('logins').value);if(site=='u7buy')creds.set(cur,CR.map(i=>$(i).value));if(site=='gameboost'){const v=CR.map(i=>$(i).value);creds.set(cur,v);cur.gbManual=$('gbManual').checked?'1':'';logins.set(cur,v[0]&&v[1]?v.map((x,i)=>x?CN[i]+': '+x:'').filter(x=>x).join(' | '):'')}
  const d={};document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(e.multiple)d[k]=[...e.selectedOptions].map(o=>o.value);else if(e.value)d[k]=e.value});if($('attrs').children.length)cur.gbData=JSON.stringify(d)}
 function attrs(){if(site=='u7buy'){$('attrs').replaceChildren();u7ui();return}let r={},d={};try{r=JSON.parse(cur.gbRules||'{}');d=JSON.parse(cur.gbData||'{}')}catch{}$('attrs').replaceChildren();if(site=='eldorado')return;
  for(const[k,v]of Object.entries(r)){if(k.endsWith('.*'))continue;const many=r[k+'.*'],vals=(many||v)?.values||[],l=document.createElement('label'),e=document.createElement(vals.length?'select':'input');l.style.minWidth='45%';l.textContent=(v?.label||k).replaceAll('_',' ');e.dataset.k=k;
@@ -65,6 +66,7 @@ function show(){$('sites').replaceChildren();for(const[i,n]of[['eldorado','Eldor
  for(const e of document.querySelectorAll('.el,.gs,.gb,.sk,.pa,.u7')){const c=e.classList,on=site=='u7buy'?c.contains('u7'):site=='eldorado'?c.contains('el'):site=='playerauctions'?c.contains('pa'):c.contains('gs')||c.contains(site=='skycoach'?'sk':'gb');e.style.display=on?'':'none'}
  $('pl').textContent=site=='skycoach'?'Product number':'Game slug';$('prl').textContent=site=='skycoach'?'Price':'Price (EUR)';$('logins').value=logins.get(cur)||'';$('paAgree').checked=false;$('shots').textContent=(cur.images||[]).length+' picture(s) added';attrs();
  for(const f of F)$(f).value=cur[f]??({count:1,times:1,gameId:'35'}[f]??'');
+ if(!$('deliveryTime').value)$('deliveryTime').value='Minute20';
  $('tabs').replaceChildren();mine().forEach((l,i)=>btn($('tabs'),(i+1)+' · '+(l.title||'New').slice(0,18),l==cur,()=>{read();cur=l;show()}));
  btn($('tabs'),'+',0,()=>{read();cur=fresh();root.listings.push(cur);show()});
  btn($('tabs'),'× Close tab',0,()=>{if(!confirm('Remove this tab? Nothing is deleted on the website.'))return;root.listings.splice(root.listings.indexOf(cur),1);if(!mine().length)root.listings.push(fresh());cur=mine()[0];show()});
@@ -78,8 +80,8 @@ $('ids').onclick=()=>{read();pa('ids')};
 const other=act=>api('/do',JSON.stringify({act,l:cur,logins:logins.get(cur)||''}));
 $('find').onclick=()=>{read();other('find')};$('load').onclick=async()=>{read();const tab=cur,r=await other('load');if(r){tab.gbRules=r;tab.gbData='{}';if(tab==cur){$('attrs').replaceChildren();attrs()}}};
 $('stop').onclick=()=>api('/stop');
-$('clear').onclick=()=>{read();if(site=='eldorado')cur.mainImage='';else cur.images=[];show()};
-$('files').onchange=async e=>{const tab=cur;for(const file of e.target.files){if(site=='skycoach'||site=='u7buy'){const p=await api('/keep',file);if(p){read();(tab.images??=[]).push(p);show()}continue}const r=await api('/upload',file);if(r){read();let a=[];try{a=[].concat(JSON.parse(tab.mainImage||'[]'))}catch{}a.push(JSON.parse(r));tab.mainImage=JSON.stringify(a);if(tab==cur)$('mainImage').value=tab.mainImage}}e.target.value=''};
+$('clear').onclick=()=>{read();if(site=='eldorado')cur.mainImage='';else if(site=='gameboost')cur.gbLinks='';else cur.images=[];show()};
+$('files').onchange=async e=>{const tab=cur,at=site;for(const file of e.target.files){if(at=='gameboost'){const p=await api('/keep',file),u=p&&await api('/imgbb',p);if(u){read();tab.gbLinks=(tab.gbLinks?tab.gbLinks.trimEnd()+'\n':'')+u;show()}continue}if(site=='skycoach'||site=='u7buy'){const p=await api('/keep',file);if(p){read();(tab.images??=[]).push(p);show()}continue}const r=await api('/upload',file);if(r){read();let a=[];try{a=[].concat(JSON.parse(tab.mainImage||'[]'))}catch{}a.push(JSON.parse(r));tab.mainImage=JSON.stringify(a);if(tab==cur)$('mainImage').value=tab.mainImage}}e.target.value=''};
 const K=[['eldorado','clientId','Eldorado client ID'],['eldorado','clientSecret','Eldorado client secret'],['gameboost','clientId','GameBoost token'],['skycoach','clientId','Skycoach token'],['playerauctions','clientId','PlayerAuctions API key'],['playerauctions','clientSecret','PlayerAuctions API secret'],['imgbb','clientId','ImgBB key (GameBoost pictures)'],['u7buy','clientId','U7Buy AppId'],['u7buy','clientSecret','U7Buy AppSecret']];
 async function keys(){const have=JSON.parse(await api('/keys'));$('keys').replaceChildren();for(const[s,f,n]of K){const l=document.createElement('label'),e=document.createElement('input');e.type='password';e.autocomplete='new-password';e.dataset.s=s;e.dataset.f=f;e.placeholder=have[s+'.'+f]?'saved (blank = keep)':'not set';l.textContent=n;l.append(e);$('keys').append(l)}}
 const AI=['Format','Host','Path','Model'],history=[];
@@ -118,13 +120,17 @@ function u7ui(){$('uBox').replaceChildren();const u=cur.u7??={onSale:'1'},d=u.de
  box('Your price (USD) *',u.price,v=>u.price=v);box('Price paid by buyer (USD) *',u.buyer,v=>u.buyer=v);
  pick('After posting',[['1','Put on sale'],['0','Keep off sale']],u.onSale,v=>u.onSale=v)}
 $('uFind').onclick=async()=>{const r=await u7('find',{q:$('uq').value});if(r){games=JSON.parse(r);read();u7ui()}};
-async function u7post(){if(!confirm('Create this offer on U7Buy?'))return;const tab=cur;await u7('post',{l:{...tab,u7:{...tab.u7,detail:undefined}},logins:logins.get(tab)||''})}
+async function u7post(){const tab=cur;await u7('post',{l:{...tab,u7:{...tab.u7,detail:undefined}},logins:[(v=>v[0]&&v[1]?v.map((x,i)=>x?CN[i]+': '+x:'').filter(x=>x).join(' | '):'')(creds.get(tab)||[]),logins.get(tab)||''].filter(x=>x).join('\n')})}
 function eldUI(){const at=$('eld');at.replaceChildren();if(site!='eldorado')return;
  btn(at,'Load fields',0,async()=>{read();const tab=cur,r=await api('/eload',tab.gameId);if(r){tab.eld=JSON.parse(r);show()}});
  const d=cur.eld;if(!d||d.gameId!=cur.gameId)return;$('plats').replaceChildren();
  for(const[id,name]of Object.entries(d.envs))btn(at,(d.env[id]?'✓ ':'')+name,d.env[id],()=>{read();if(d.env[id])delete d.env[id];else d.env[id]=name;show()});
- for(const[id,a]of Object.entries(d.defs)){const num=a.type=='Numeric',l=document.createElement('label'),e=document.createElement(num?'input':'select');l.style.minWidth='45%';l.textContent=a.name;
-  if(num)e.type='number';else{e.style.cssText='background:#0f131c;color:#fff;padding:8px;border-radius:8px';e.add(new Option('',''));for(const[v,n]of Object.entries(a.values||{}))e.add(new Option(n,v))}
+ const cod=d.gameId=='35';
+  if(cod)for(const[k,n,lo,hi]of[['level','Level',1,1000],['prestige','Prestige',0,10],['skins-count','Skins',0,200],['blueprints-count','Blueprints',0,200],['camos-count','Camos',0,1900],['bundles-count','Bundles',0,100]]){
+   const id='call-of-duty-'+k,l=document.createElement('label'),e=document.createElement('input');l.style.minWidth='45%';l.textContent=n+' ('+lo+' to '+hi+')';
+   e.type='number';e.min=lo;e.max=hi;e.value=d.val[id]??'';e.oninput=()=>{if(e.value!=='')e.value=Math.min(hi,Math.max(lo,Math.trunc(e.value)));d.val[id]=e.value};l.append(e);at.append(l)}
+  for(const[id,a]of Object.entries(d.defs)){if(cod&&/^(cod|call-of-duty)-(level|prestige|skins|blueprints|camos|bundles)(-count)?$/.test(id))continue;const num=a.type=='Numeric',l=document.createElement('label'),e=document.createElement(num?'input':'select');l.style.minWidth='45%';l.textContent=a.name;
+  if(num)e.type='number';else{e.style.cssText='background:#0f131c;color:#fff;padding:8px;border-radius:8px';e.add(new Option('',''));for(const[v,n]of Object.entries(a.values||{}).sort((x,y)=>parseInt(x[1])-parseInt(y[1])))e.add(new Option(n,v))}
   e.value=d.val[id]||'';e.oninput=()=>d.val[id]=e.value;l.append(e);at.append(l)}}
 async function profile(act,n){await save();const r=await api('/profile',JSON.stringify({site,act,n:String(n)}));
  if(r=='busy')return alert('Could not switch. Wait for posting to finish.');
@@ -134,7 +140,9 @@ function profUI(){const at=$('profs');at.replaceChildren();const list=[...new Se
  for(const n of list)btn(at,'Profile '+n,n==acct(),()=>{if(n!=acct())profile('use',n)});
  btn(at,'+ Profile',0,()=>profile('add',0));
  if(acct()!=1)btn(at,'Remove profile '+acct(),0,()=>{if(confirm('Remove this profile, its saved keys and its listing tabs from the app?'))profile('remove',acct())})}
-const show0=show;show=()=>{show0();eldUI();profUI()};
+const gbUI=()=>{const v=creds.get(cur)||[];CR.forEach((i,n)=>$(i).value=v[n]||'');$('gbUnit').value=cur.gbUnit||'hours';$('gbManual').checked=cur.gbManual=='1';$('gbWhen').style.display=site=='gameboost'&&cur.gbManual=='1'?'':'none'};
+$('gbManual').onchange=()=>{$('gbWhen').style.display=$('gbManual').checked?'':'none'};
+const show0=show;show=()=>{show0();eldUI();profUI();gbUI()};
 const autoShow=t=>{const a=JSON.parse(t);$('autoMsg').value=a.msg||'';$('autoOn').checked=!!a.on;$('autoBtn').textContent='Auto chat: '+(a.on?'ON':'OFF');$('autoBtn').className=a.on?'on':''};
 api('/auto').then(autoShow);$('autoBtn').onclick=async()=>{autoShow(await api('/auto'));$('autoDlg').showModal()};$('autoClose').onclick=()=>$('autoDlg').close();
 $('autoSave').onclick=async()=>{const msg=$('autoMsg').value.trim();if($('autoOn').checked&&!msg)return alert('Write a message first.');autoShow(await api('/auto',JSON.stringify({on:$('autoOn').checked,msg})));$('autoDlg').close()};
@@ -190,6 +198,24 @@ static void Walk(const json& j, json& envs, json& defs) {
     if (j.is_structured()) for (const auto& child : j) Walk(child, envs, defs);
 }
 
+static void CodChoices(json& defs) {
+    struct Row { const char *id, *name, *prefix, *number; const char* range[4][2]; };
+    static const Row rows[] = {
+        {"cod-level", "Level", "level-", "call-of-duty-level", {{"119", "1-19"}, {"2055", "20-55"}, {"5699", "56-99"}, {"100plus", "100+"}}},
+        {"cod-prestige", "Prestige", "prestige-", "call-of-duty-prestige", {{"0", "0"}, {"15", "1-5"}, {"69", "6-9"}, {"10plus", "10+"}}},
+        {"cod-skins", "Skins", "skins-", "call-of-duty-skins-count", {{"0", "0"}, {"19", "1-9"}, {"1049", "10-49"}, {"50plus", "50+"}}},
+        {"cod-blueprints", "Blueprints", "blueprints-", "call-of-duty-blueprints-count", {{"0", "0"}, {"19", "1-9"}, {"1049", "10-49"}, {"50plus", "50+"}}},
+        {"cod-camos", "Camos", "camos-", "call-of-duty-camos-count", {{"0", "0"}, {"19", "1-9"}, {"1032", "10-32"}, {"33plus", "33+"}}},
+        {"cod-bundles", "Bundles", "bundles-", "call-of-duty-bundles-count", {{"0", "0"}, {"19", "1-9"}, {"1049", "10-49"}, {"50plus", "50+"}}}};
+    for (const auto& r : rows) {
+        defs[r.id]["name"] = r.name;
+        defs[r.id]["type"] = "Select";
+        for (const auto& v : r.range) defs[r.id]["values"][std::string(r.prefix) + v[0]] = v[1];
+        defs[r.number]["name"] = std::string(r.name) + " (exact number)";
+        defs[r.number]["type"] = "Numeric";
+    }
+}
+
 static std::string EldoradoFields(const std::string& game) {
     if (game.empty() || game.find_first_not_of("0123456789") != std::string::npos) { Note("Game ID must be a number."); return ""; }
     Reply r = Https("www.eldorado.gg", "/api/v1/account-management/offers?gameId=" + game + "&category=Account&pageSize=50",
@@ -197,6 +223,7 @@ static std::string EldoradoFields(const std::string& game) {
     if (r.status != 200) { Note("Load fields failed: HTTP " + std::to_string(r.status)); return ""; }
     json envs = json::object(), defs = json::object();
     Walk(json::parse(r.body), envs, defs);
+    if (game == "35") CodChoices(defs);
     if (envs.empty()) { Note("No account listings found for game " + game + "."); return ""; }
     Note("Fields loaded from current listings. A choice nobody is selling right now will be missing.");
     return json{{"gameId", game}, {"envs", envs}, {"defs", defs}, {"env", json::object()}, {"val", json::object()}}.dump();
@@ -208,18 +235,43 @@ static void PostListing(json root, Listing l, json eld) {
         const char* defaults[] = {"4-9", "1-9", "2-9", "3-9"};   // Modern Warfare IV
         std::vector<std::pair<std::string, std::string>> targets;
         bool loaded = eld.is_object() && Str(eld, "gameId") == l.gameId;
-        if (loaded)
-            for (const auto& e : eld.value("env", json::object()).items())
-                targets.push_back({e.value().get<std::string>(), e.key()});
+        const json ticked = loaded ? eld.value("env", json::object()) : json::object();
+        json chosen = loaded ? eld.value("val", json::object()) : json::object();
+        for (const auto& e : ticked.items())
+                if (e.value().is_string()) targets.push_back({e.value().get<std::string>(), e.key()});
         for (int i = 0; i < 4 && !loaded; ++i) {
             if (l.platforms < 0 || !(l.platforms >> i & 1)) continue;
             std::string env = root.contains("platforms") ? Str(root["platforms"].value(PLATFORMS[i], json::object()), "id") : "";
             if (env.empty() && l.gameId != "35") { Note(std::string(PLATFORMS[i]) + " skipped: no platform ID for this game."); continue; }
             targets.push_back({PLATFORMS[i], env.empty() ? defaults[i] : env});
         }
+        // Call of Duty needs every exact number. The matching range is worked out from it.
+        std::string missing;
+        if (loaded && l.gameId == "35") {
+            struct Need { const char *number, *range, *prefix, *name; int a, b, c; const char* id[4]; };
+            static const Need needs[] = {
+                {"call-of-duty-level", "cod-level", "level-", "Level", 19, 55, 99, {"119", "2055", "5699", "100plus"}},
+                {"call-of-duty-prestige", "cod-prestige", "prestige-", "Prestige", 0, 5, 9, {"0", "15", "69", "10plus"}},
+                {"call-of-duty-skins-count", "cod-skins", "skins-", "Skins", 0, 9, 49, {"0", "19", "1049", "50plus"}},
+                {"call-of-duty-blueprints-count", "cod-blueprints", "blueprints-", "Blueprints", 0, 9, 49, {"0", "19", "1049", "50plus"}},
+                {"call-of-duty-camos-count", "cod-camos", "camos-", "Camos", 0, 9, 32, {"0", "19", "1032", "33plus"}},
+                {"call-of-duty-bundles-count", "cod-bundles", "bundles-", "Bundles", 0, 9, 49, {"0", "19", "1049", "50plus"}}};
+            for (const auto& n : needs) {
+                std::string v = Str(chosen, n.number);
+                if (v.empty() && Str(chosen, n.range) == std::string(n.prefix) + "0") v = "0";
+                if (v.empty() || v.size() > 6 || v.find_first_not_of("0123456789") != std::string::npos) {
+                    missing += (missing.empty() ? "" : ", ") + std::string(n.name);
+                    continue;
+                }
+                int x = std::stoi(v);
+                chosen[n.number] = v;
+                chosen[n.range] = std::string(n.prefix) + n.id[x <= n.a ? 0 : x <= n.b ? 1 : x <= n.c ? 2 : 3];
+            }
+        }
         std::string token, err;
         bool demo = false;
-        if (targets.empty()) Note("Tick at least one platform.");
+        if (!missing.empty()) Note("Fill the exact number for: " + missing + ". Nothing was posted.");
+        else if (targets.empty()) Note("Tick at least one platform.");
         else if (!Login(site, token, demo, err)) Note("Login failed: " + err);
         else for (size_t n = 0, total = targets.size() * l.times; n < total && !g_halt; ++n) {
             const auto& t = targets[n % targets.size()];
@@ -227,9 +279,11 @@ static void PostListing(json root, Listing l, json eld) {
             if (!BuildPayload(site, l, t.second, body, err)) { Note(err); break; }
             if (loaded) {   // the fields picked on the page replace the saved CoD ones
                 json list = json::array();
-                for (const auto& v : eld.value("val", json::object()).items()) {
-                    std::string type = Str(eld["defs"].value(v.key(), json::object()), "type", "Select");
-                    std::string value = v.value().get<std::string>();
+                for (const auto& v : chosen.items()) {
+                    // the exact-count attributes are numbers even if an older saved tab has no definition for them
+                    std::string type = v.key().rfind("call-of-duty-", 0) == 0 ? std::string("Numeric")
+                                     : Str(eld["defs"].value(v.key(), json::object()), "type", "Select");
+                    std::string value = v.value().is_string() ? v.value().get<std::string>() : "";
                     if (value.empty()) continue;
                     if (type == "Numeric") list.push_back({{"id", v.key()}, {"type", type}, {"value", std::stoi(value)}});
                     else list.push_back({{"id", v.key()}, {"type", type}, {"values", json::array({value})}});
@@ -307,6 +361,9 @@ static void PlayerAuctions(const json& in) {
                  {"manual", {{"loginName", login}, {"retypeLoginName", login}, {"choose1", true}, {"choose2", true},
                              {"choose3", true}, {"choose4", true}, {"choose5", true}, {"deliveryGuarantee", num("paGuarantee")}}}};
     if (!Str(l, "paShot").empty()) body["screenShot"] = Str(l, "paShot");
+    static std::atomic<bool> paBusy{false};
+    if (paBusy.exchange(true)) { Note("PlayerAuctions is already posting."); return; }
+    struct Free { ~Free() { paBusy = false; } } release;
     Note("Posting on PlayerAuctions...");
     Reply r = CallPA("/api/v1/offers/account", body.dump(), L"POST");
     json j = json::parse(r.body, nullptr, false);
@@ -647,6 +704,14 @@ static void Serve(SOCKET c) {
             else if (req.rfind("POST /upload", 0) == 0) out = Upload(body);
             else if (req.rfind("POST /stop", 0) == 0) { g_halt = true; g_stop = true; }
             else if (req.rfind("POST /do", 0) == 0) { Job job{json::parse(body), ""}; SendMessageW(g_wnd, WM_APP + 20, 0, (LPARAM)&job); out = job.out; }
+            else if (req.rfind("POST /imgbb", 0) == 0) {
+                std::string imgKey = Str(ReadJson("api_config.json").value("imgbb", json::object()), "clientId");
+                if (imgKey.empty() || imgKey.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
+                    Note("Enter your ImgBB key in Configure APIs first.");
+                else if (body.rfind("pictures\\", 0) == 0 && body.find("..") == std::string::npos)
+                    out = UploadImgBB(body, imgKey);
+                if (!out.empty()) Note("Picture uploaded to ImgBB.");
+            }
             else if (req.rfind("POST /u7", 0) == 0) out = U7Buy(json::parse(body));
             else if (req.rfind("POST /pa", 0) == 0) PlayerAuctions(json::parse(body));
             else if (req.rfind("POST /keep", 0) == 0) {
@@ -662,7 +727,7 @@ static void Serve(SOCKET c) {
                 std::thread(PostListing, root, l, eld).detach();
             }
         }
-    } catch (const std::exception& e) { Note(std::string("Error: ") + e.what()); g_posting = false; }
+    } catch (const std::exception& e) { Note(std::string("Error: ") + e.what()); if (req.rfind("POST /post", 0) == 0) g_posting = false; }
     std::string reply = "HTTP/1.1 " + status + "\r\nContent-Type: " + type + "; charset=utf-8\r\nContent-Length: " +
                         std::to_string(out.size()) + "\r\nConnection: close\r\n\r\n" + out;
     for (size_t sent = 0; sent < reply.size();) {

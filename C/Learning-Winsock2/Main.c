@@ -1,54 +1,73 @@
 #include <stdio.h>
 #include <winsock2.h>
-#include <string.h>
-#ifdef _WIN32
-    #include <winsock2.h>
-    #pragma comment(lib, "ws2_32.lib")
-    typedef int socklen_t;
-#else
-    
-#endif
-
-#pragma comment(lib,"ws2_32.lib")
+#include <ws2tcpip.h>
+#define MAX_CLIENT 5
+DWORD WINAPI ClientThread(LPVOID param);
+void HandleClient(SOCKET newclient);
+SOCKET clients[MAX_CLIENT];
+int client_count = 0;
 int main()
 {
-    WSADATA wsa;
+    SOCKET csock = INVALID_SOCKET;
+    struct WSAData wsa; 
     WSAStartup(MAKEWORD(2, 2), &wsa);
-    SOCKET s;
-    printf("Initializing winsock");
-    if (WSAStartup(MAKEWORD(2,2),&wsa) != 0)
-	{
-		printf("Failed. Error Code : %d",WSAGetLastError());
-		return 1;
-	}
-
-    print("initialized");
-    s = socket(AF_INET, SOCK_STREAM, 0);
-    if(s == INVALID_SOCKET)
-	{
-		printf("Could not create socket : %d" , WSAGetLastError());
-	}
-    struct sockaddr_in server_addr =
-    {
-        0
-    };
-    server_addr.sin_family = AF_INET;
-    server_addr.sin_addr.s_addr = INADDR_ANY;
-    server_addr.sin_port = htons(8080);
-    printf("socket created successfully");
-    if (bind(s, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
-        printf("Bind failed!\n");
-        closesocket(s);
-        return 1;
+    SOCKET psock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    struct sockaddr_in sockaddress = {0};
+    sockaddress.sin_family = AF_INET;
+    inet_pton(AF_INET, ("127.0.0.1"), &sockaddress.sin_addr);
+    sockaddress.sin_port = htons(8080);
+    bind(psock, (SOCKADDR*)&sockaddress,sizeof(sockaddress));
+    listen(psock, 5);
+    char buffer[1024];
+    while (true){
+        SOCKET csock = accept(psock, NULL, NULL);
+        if(csock == INVALID_SOCKET) continue;
+        if(client_count <= 5)
+        {
+            clients[client_count++] = csock;
+            HANDLE hThread = CreateThread(NULL, 0, ClientThread, (LPVOID)csock, 0, NULL);
+            if (hThread != NULL) {
+                CloseHandle(hThread);
+            }
+            printf("Client connected! Total clients: %d\n", client_count);
+        }
+        else 
+        {
+            printf("Server full!\n");
+            closesocket(csock);
+        }
     }
-    while(true)
-    {
-        listen(s, 3);
-        struct sockaddr_in client_addr;
-        socklen_t addr_len = sizeof(client_addr);
-         SOCKET client_fd = accept(server_fd, (struct sockaddr*)&client_addr, &addr_le
+    closesocket(csock);
+    closesocket(psock);
+    WSACleanup();
+    return 0;
+}
+void HandleClient(SOCKET newclient) {
+    char buffer[1024];
 
+    while (1) {
+        int bytes_received = recv(newclient, buffer, sizeof(buffer) - 1, 0);
+        if (bytes_received <= 0) {
+            printf("Client disconnected.\n");
+            closesocket(newclient);
+            return; 
+        }
+
+        buffer[bytes_received] = '\0';
+        printf("%s\n", buffer);
+
+        // Uses the global client_count so it always sees newly joined clients
+        for (int i = 0; i < client_count; i++) {
+            if (clients[i] != newclient) {
+                send(clients[i], buffer, bytes_received, 0);
+            }
+        }
     }
+}
 
+DWORD WINAPI ClientThread(LPVOID param) {
+    // Unpack the SOCKET passed into CreateThread and hand it to HandleClient
+    SOCKET newclient = (SOCKET)param;
+    HandleClient(newclient);
     return 0;
 }

@@ -30,7 +30,7 @@ int main()
         msg = "Ahmad:" + msg;
         // Scramble every character in 'msg' using your XOR key:
         for (char& c : msg) {
-            c ^= secretKey ^ secretKey2;
+            c ^= secretKey;
         }
 
         // Send the scrambled bytes over the socket:

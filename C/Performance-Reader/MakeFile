@@ -1,0 +1,13 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -O2
+LDFLAGS = -lpdh -lgdi32
+
+build/app.exe: src/main.c
+	@if not exist build mkdir build
+	$(CC) $(CFLAGS) src/main.c -o build/app.exe $(LDFLAGS)
+
+run: build/app.exe
+	build\app.exe
+
+clean:
+	@if exist build rmdir /s /q build

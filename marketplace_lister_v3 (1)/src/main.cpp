@@ -166,6 +166,7 @@ struct Listing {
     std::string siteId = "eldorado", gameId = "35", title, description, price = "1.00",
                 delivery = "Minute20", mainImage;
     std::string gbGame, gbPrice, gbLinks, gbData, gbRules, gbLogins, skHours = "24";
+    std::string gbManual, gbTime, gbUnit = "hours";
     int type = 0, count = 1, times = 1, platforms = -1;   // platforms: one bit per ticked box
     std::vector<std::string> images;
 };
@@ -174,7 +175,8 @@ static json ToJson(const Listing& l) {
     return {{"siteId", l.siteId}, {"gameId", l.gameId}, {"title", l.title}, {"description", l.description},
             {"price", l.price}, {"deliveryTime", l.delivery}, {"mainImage", l.mainImage},
             {"offerTypeIndex", l.type}, {"count", l.count}, {"times", l.times}, {"images", l.images}, {"platforms", l.platforms},
-            {"gbGame", l.gbGame}, {"gbPrice", l.gbPrice}, {"gbLinks", l.gbLinks}, {"gbData", l.gbData}, {"gbRules", l.gbRules}, {"skHours", l.skHours}};
+            {"gbGame", l.gbGame}, {"gbPrice", l.gbPrice}, {"gbLinks", l.gbLinks}, {"gbData", l.gbData}, {"gbRules", l.gbRules}, {"skHours", l.skHours},
+            {"gbManual", l.gbManual}, {"gbTime", l.gbTime}, {"gbUnit", l.gbUnit}};
 }
 static Listing FromJson(const json& j) {
     Listing l;
@@ -188,6 +190,7 @@ static Listing FromJson(const json& j) {
     l.mainImage = Str(j, "mainImage");
     l.gbGame = Str(j, "gbGame"); l.gbPrice = Str(j, "gbPrice");
     l.gbLinks = Str(j, "gbLinks"); l.gbData = Str(j, "gbData"); l.gbRules = Str(j, "gbRules"); l.skHours = Str(j, "skHours", "24");
+    l.gbManual = Str(j, "gbManual"); l.gbTime = Str(j, "gbTime"); l.gbUnit = Str(j, "gbUnit", "hours");
     if (j.contains("platforms") && j["platforms"].is_number_integer()) l.platforms = j["platforms"].get<int>();
     if (j.contains("offerTypeIndex") && j["offerTypeIndex"].is_number_integer()) l.type = std::clamp(j["offerTypeIndex"].get<int>(), 0, 3);
     if (j.contains("count") && j["count"].is_number_integer()) l.count = std::clamp(j["count"].get<int>(), 1, 50);
@@ -678,8 +681,8 @@ static void GameBoostPost(const Listing& l) {
     json data = json::parse(l.gbData, nullptr, false);
     auto links = Lines(l.gbLinks), logins = Lines(l.gbLogins);
     if (l.gbGame.empty() || l.title.empty() || l.description.empty() || price < 0.99 || links.empty() ||
-        logins.empty() || !data.is_object()) {
-        Log("GameBoost needs game slug, title, description, price (EUR), picture links, logins and Account data.");
+        (l.gbManual != "1" && logins.empty()) || !data.is_object()) {
+        Log("GameBoost needs game slug, title, description, price (EUR), picture links, Account data, and logins for automatic delivery.");
         return;
     }
     for (const auto& v : data)
@@ -688,9 +691,17 @@ static void GameBoostPost(const Listing& l) {
         if (v == "true" || v == "false") v = (v == "true");
     for (auto& a : logins)   // "Login: a | Password: b" becomes two lines
         for (size_t p; (p = a.find(" | ")) != std::string::npos;) a.replace(p, 3, "\n");
-    std::string body = json{{"game", l.gbGame}, {"title", l.title}, {"description", l.description},
-                            {"price", price}, {"credentials", logins}, {"image_urls", links},
-                            {"account_data", data}}.dump();
+    json offer = {{"game", l.gbGame}, {"title", l.title}, {"description", l.description},
+                  {"price", price}, {"image_urls", links}, {"account_data", data}};
+    if (!logins.empty()) offer["credentials"] = logins;
+    if (l.gbManual == "1") {
+        int duration = 0;
+        try { duration = std::stoi(l.gbTime); } catch (...) {}
+        if (duration < 1) { Log("Enter a delivery time for GameBoost manual delivery."); return; }
+        offer["is_manual"] = true;
+        offer["delivery_time"] = {{"duration", duration}, {"unit", l.gbUnit.empty() ? "hours" : l.gbUnit}};
+    }
+    std::string body = offer.dump();
     g_busy = true;
     EnableWindow(g_c[C_POST], FALSE);
     std::thread([body]() {

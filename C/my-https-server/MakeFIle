@@ -1,0 +1,9 @@
+cc=gcc
+cflag= 
+clflags= -lws2_32
+
+build/app.exe: src/Main.c
+	$(cc) src/Main.c -o build/app.exe $(clflags)
+
+client: src/client.c
+	$(cc) src/client.c -o build/client $(clflags)
